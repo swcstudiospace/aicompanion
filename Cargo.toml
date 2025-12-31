@@ -1,0 +1,80 @@
+[package]
+name = "autonogrammer-rust"
+version = "2.1.0"
+edition = "2021"
+authors = ["SWCStudio <dev@swcstudio.com>"]
+description = "Autonogrammer AI Companion - Rust Backend Core with RPQE"
+license = "AGPL-3.0"
+repository = "https://github.com/swcstudio/aicompanion"
+readme = "README.md"
+keywords = ["ai", "autonomous", "quantum-inspired", "rpqe", "swarm", "rust"]
+categories = [
+    "development-tools",
+    "algorithms",
+    "science",
+    "artificial-intelligence",
+]
+
+[lib]
+name = "autonogrammer_core"
+crate-type = ["cdylib", "rlib"]
+path = "rust_backend_core/src"
+
+[dependencies]
+tokio = { version = "1.35", features = ["full", "rt-multi-thread", "macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+async-trait = "0.1"
+thiserror = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+dashmap = "5.5"
+rayon = "1.8"
+chrono = "0.4"
+fastrand = "2.0"
+crossbeam = "0.8"
+
+# RPQE quantum-inspired
+rand = "0.8"
+num-complex = "0.4"
+ndarray = "0.15"
+
+# WASM support (optional, currently disabled)
+# wasm-bindgen = { version = "0.2", optional = true }
+# wasm-bindgen-futures = { version = "0.4", optional = true }
+# js-sys = { version = "0.3", optional = true }
+# wasm-bindgen-derive = { version = "0.2", optional = true }
+
+# CRDT and state
+automerge = "0.5"
+
+[dev-dependencies]
+criterion = "0.5"
+proptest = "1.4"
+tokio-test = "0.4"
+mockall = "0.12"
+
+[features]
+default = []
+full = ["rpqe-full"]
+rpqe-full = ["quantum-gates", "coherence-engine", "entanglement"]
+quantum-gates = []
+coherence-engine = []
+entanglement = []
+
+[[bin]]
+name = "autonogrammer"
+path = "rust_backend_core/src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true

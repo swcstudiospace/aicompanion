@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Autonogrammer API
+  autonogrammer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autonogrammer-api
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONPATH=/app
+      - RUST_LOG=${RUST_LOG:-info}
+      - RPQE_COHERENCE_TARGET=${RPQE_COHERENCE_TARGET:-0.95}
+    networks:
+      - autonogrammer-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+networks:
+  autonogrammer-net:
+    driver: bridge

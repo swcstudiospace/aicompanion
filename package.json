@@ -1,0 +1,14 @@
+{
+  "name": "autonogrammer-docs",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Autonogrammer AI Companion Documentation",
+  "scripts": {
+    "docs": "http-server docs -p 8080 -o docs-index.html -c-1",
+    "docs:open": "http-server docs -p 8080 -o",
+    "clean": "rm -rf docs/*.html"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

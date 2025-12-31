@@ -1,0 +1,10 @@
+name: autonogrammer
+version: "1.0.0"
+description: Autonogrammer Demo Showcase Setup
+authors: ["SWCStudio"]
+license: "AGPL-3.0"
+
+[tool.poetry.group.dev.dependencies]
+python = "^3.11"
+requests = "^2.31.0"
+watchdog = "^3.0.0"

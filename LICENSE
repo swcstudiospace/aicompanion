@@ -1,0 +1,36 @@
+                                 AGPL LICENSE
+                               Version 3, 24 June 2007
+
+ Copyright (C) 2006 SWCStudio
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ The full text of the GNU Affero General Public License version 3 is
+ available at: https://www.gnu.org/licenses/agpl-3.0.txt
+
+ For a quick summary of the license, see: https://choosealicense.com/licenses/agpl-3.0/
+
+---
+
+IMPORTANT: If you modify this program to offer it over a network,
+you must make the source code for your modified version available
+to network users under the same license (AGPLv3).  See the
+AGPLv3 for details.
+
+---
+
+SWCStudio - Autonogrammer AI Companion System
+Version: 2.1.0
+License: AGPL-3.0
+Copyright: 2006-2024

@@ -1,0 +1,155 @@
+[project]
+name = "autonogrammer-python"
+version = "2.1.0"
+description = "Autonogrammer AI Companion - Python/DSpy Agents"
+authors = [
+    {name = "SWCStudio", email = "dev@swcstudio.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "AGPL-3.0"}
+keywords = ["ai", "autonomous", "code-generation", "ds", "rpqe", "swarm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "dspy-ai>=3.0.0",
+    "uvx>=0.1.0",
+    "pyd>=2.0.0",
+    "httpx>=0.25.0",
+    "websockets>=12.0.0",
+    "cryptography>=41.0.0",
+    "numpy>=1.24.0",
+    "asyncio>=3.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "black>=23.12.0",
+    "isort>=5.13.0",
+]
+test = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+]
+rpc = [
+    "web3>=6.0.0",
+    "ethers>=6.0.0",
+    "solc>=0.8.0",
+]
+quantum = [
+    "qiskit>=0.45.0",
+    "cirq>=1.2.0",
+    "pennylane>=0.32.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/swcstudio/aicompanion"
+Documentation = "https://github.com/swcstudio/aicompanion#readme"
+Repository = "https://github.com/swcstudio/aicompanion"
+Issues = "https://github.com/swcstudio/aicompanion/issues"
+Changelog = "https://github.com/swcstudio/aicompanion/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "agents/__init__.py"
+
+[tool.hatch.envs.default]
+dependencies = [
+    "coverage[toml]>=6.5",
+    "pytest",
+]
+
+[tool.hatch.envs.test]
+dependencies = [
+    "pytest-asyncio",
+    "pytest-cov",
+]
+
+[[tool.hatch.envs.test.matrix]]
+python = ["311", "312", "313"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+python_classes = ["Test*"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks tests as integration",
+    "unit: marks tests as unit",
+]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source_pkgs = ["agents", "autonogrammer"]
+branch = true
+parallel = true
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501", "UP007"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["autonogrammer"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false

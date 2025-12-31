@@ -1,0 +1,39 @@
+# AutoQC Coding Standards Configuration
+
+# Python (Ruff)
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+# Naming convention enforcement
+[tool.ruff.lint.isort]
+known-first-party = ["autonogrammer"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+# Rust (fmt.toml equivalent via Cargo.toml)
+max_line_length = 100
+hard_tabs = false
+tab_spaces = 4
+reorder_imports = true
+
+# Elixir (.formatter.exs equivalent)
+locals_without_parens = true
+preserve_newlines = false
+trailing_comma = true
+
+# AutoQC enforcement
+autoqc:
+  enabled: true
+  min_quality_score: 80.0
+  fail_on_violation: false
+  enforce_prqc: true
